@@ -1,0 +1,29 @@
+{
+  "name": "insurances-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "test": "jest --runInBand",
+    "start": "node dist/index.js",
+    "audit": "npm audit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "esbuild-register": "^3.6.0",
+    "jest": "30.5.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
