@@ -16,7 +16,7 @@ describe("calculateMotorInsurancePremium", () => {
         },
         2024,
       ),
-    ).toBe(500);
+    ).toEqual({ amount: 500, currency: "AUD" });
   });
 
   it("applies model, age, and coverage factors", () => {
@@ -30,7 +30,49 @@ describe("calculateMotorInsurancePremium", () => {
         },
         2024,
       ),
-    ).toBe(1518.75);
+    ).toEqual({ amount: 1518.75, currency: "AUD" });
+  });
+
+  it("applies a 10% discount to new customers", () => {
+    expect(
+      calculateMotorInsurancePremium(
+        {
+          vehicleModel: "Toyota Corolla",
+          vehicleYear: 2024,
+          driverAge: 30,
+          coverageType: "third-party",
+          isNewCustomer: true,
+        },
+        2024,
+      ),
+    ).toEqual({ amount: 450, currency: "AUD" });
+  });
+
+  it("does not discount existing customers", () => {
+    expect(
+      calculateMotorInsurancePremium(
+        {
+          vehicleModel: "Toyota Corolla",
+          vehicleYear: 2024,
+          driverAge: 30,
+          coverageType: "third-party",
+          isNewCustomer: false,
+        },
+        2024,
+      ),
+    ).toEqual({ amount: 500, currency: "AUD" });
+  });
+
+  it("rejects a non-boolean new-customer flag", () => {
+    expect(() =>
+      calculateMotorInsurancePremium({
+        vehicleModel: "Toyota Corolla",
+        vehicleYear: 2024,
+        driverAge: 30,
+        coverageType: "third-party",
+        isNewCustomer: "true",
+      } as never),
+    ).toThrow(MotorInsuranceServiceError);
   });
 
   it("rejects an invalid request", () => {

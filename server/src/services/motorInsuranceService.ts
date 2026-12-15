@@ -25,7 +25,8 @@ function parseQuoteRequest(value: unknown): MotorInsuranceQuoteRequest {
     typeof value.driverAge !== "number" ||
     !Number.isInteger(value.driverAge) ||
     (value.coverageType !== "comprehensive" &&
-      value.coverageType !== "third-party")
+      value.coverageType !== "third-party") ||
+    ("isNewCustomer" in value && typeof value.isNewCustomer !== "boolean")
   ) {
     throw new MotorInsuranceServiceError(
       "Provide a vehicle model, vehicle year, driver age, and valid coverage type.",
@@ -39,6 +40,7 @@ function parseQuoteRequest(value: unknown): MotorInsuranceQuoteRequest {
     vehicleYear: value.vehicleYear,
     driverAge: value.driverAge,
     coverageType: value.coverageType,
+    isNewCustomer: value.isNewCustomer === true,
   };
 }
 
@@ -80,6 +82,7 @@ export function calculateMotorInsurancePremium(
         vehicleAgeFactor *
         driverAgeFactor *
         coverageFactor *
+        (request.isNewCustomer ? 0.9 : 1) *
         100,
     ) / 100;
 
