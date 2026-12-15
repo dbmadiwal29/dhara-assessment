@@ -3,4 +3,5 @@ export interface MotorInsuranceQuoteRequest {
   vehicleYear: number;
   driverAge: number;
   coverageType: "comprehensive" | "third-party";
+  isNewCustomer?: boolean;
 }

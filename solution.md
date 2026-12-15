@@ -28,6 +28,7 @@ interface MotorInsuranceQuoteRequest {
   vehicleYear: number;
   driverAge: number;
   coverageType: "comprehensive" | "third-party";
+  isNewCustomer?: boolean;
 }
 ```
 
@@ -58,6 +59,7 @@ The quote request must contain:
 - `vehicleYear`: an integer from `1900` through the current year.
 - `driverAge`: an integer from `16` through `100`.
 - `coverageType`: exactly `comprehensive` or `third-party`.
+- `isNewCustomer`: optional; when provided, must be a boolean.
 
 Invalid requests return HTTP `400` with a `Motor insurance service` validation error code and message.
 
@@ -79,8 +81,11 @@ The calculated premium starts with a base premium of `500 AUD`:
 - Coverage:
   - `1.5` for comprehensive cover.
   - `1.0` for third-party cover.
+- New-customer discount:
+  - `0.9` when `isNewCustomer` is `true`.
+  - `1.0` when `isNewCustomer` is `false` or omitted.
 
-The final premium is rounded to two decimal places.
+The final premium, after applying all factors, is rounded to two decimal places.
 
 ## Frontend behavior
 
