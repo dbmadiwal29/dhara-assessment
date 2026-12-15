@@ -43,9 +43,9 @@ function parseQuoteRequest(value: unknown): MotorInsuranceQuoteRequest {
 }
 
 export function calculateMotorInsurancePremium(
-  input: unknown,
+  input: MotorInsuranceQuoteRequest,
   currentYear = new Date().getFullYear(),
-): number {
+): { amount: number; currency: string } {
   const request = parseQuoteRequest(input);
 
   if (
@@ -71,15 +71,17 @@ export function calculateMotorInsurancePremium(
     1 + Math.min(currentYear - request.vehicleYear, 15) * 0.02;
   const driverAgeFactor =
     request.driverAge < 25 ? 1.25 : request.driverAge >= 70 ? 1.15 : 1;
-  const coverageFactor =
-    request.coverageType === "comprehensive" ? 1.5 : 1;
+  const coverageFactor = request.coverageType === "comprehensive" ? 1.5 : 1;
 
-  return Math.round(
-    500 *
-      modelFactor *
-      vehicleAgeFactor *
-      driverAgeFactor *
-      coverageFactor *
-      100,
-  ) / 100;
+  const amount =
+    Math.round(
+      500 *
+        modelFactor *
+        vehicleAgeFactor *
+        driverAgeFactor *
+        coverageFactor *
+        100,
+    ) / 100;
+
+  return { amount, currency: "AUD" };
 }

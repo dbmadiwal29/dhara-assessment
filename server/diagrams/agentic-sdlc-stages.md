@@ -7,7 +7,7 @@ outputs, handoff and controls.
 
 ## End-to-end workflow
 
-``` mermaid
+```mermaid
 flowchart TD
     START([Developer / Jira / GitHub trigger])
     ORCH[Multi-Agent Workflow Orchestrator]
@@ -53,26 +53,26 @@ requirements before technical design or implementation begins.
 
 ### Inputs
 
--   Jira epic, story, task or change request.
--   Business requirements and process documentation.
--   User feedback and relevant business rules.
--   Existing product behaviour and related requirements.
--   Known dependencies, constraints and non-functional requirements.
+- Jira epic, story, task or change request.
+- Business requirements and process documentation.
+- User feedback and relevant business rules.
+- Existing product behaviour and related requirements.
+- Known dependencies, constraints and non-functional requirements.
 
 ### Agent responsibilities
 
--   Analyse business requirements and user stories.
--   Identify missing requirements, ambiguity, contradictions and
-    dependencies.
--   Ask targeted clarification questions when essential information is
-    missing.
--   Generate functional specifications and measurable acceptance
-    criteria.
--   Identify business risks, edge cases and failure scenarios.
--   Identify relevant non-functional requirements, such as performance,
-    availability, privacy and security.
--   Link requirements to the originating Jira issue and supporting
-    evidence.
+- Analyse business requirements and user stories.
+- Identify missing requirements, ambiguity, contradictions and
+  dependencies.
+- Ask targeted clarification questions when essential information is
+  missing.
+- Generate functional specifications and measurable acceptance
+  criteria.
+- Identify business risks, edge cases and failure scenarios.
+- Identify relevant non-functional requirements, such as performance,
+  availability, privacy and security.
+- Link requirements to the originating Jira issue and supporting
+  evidence.
 
 ### Workflow
 
@@ -88,11 +88,11 @@ requirements before technical design or implementation begins.
 
 ### Outputs
 
--   Refined requirements.
--   Functional specification.
--   Testable acceptance criteria.
--   Dependencies, assumptions, risks and edge cases.
--   Outstanding clarification questions.
+- Refined requirements.
+- Functional specification.
+- Testable acceptance criteria.
+- Dependencies, assumptions, risks and edge cases.
+- Outstanding clarification questions.
 
 ### Handoff to next stage
 
@@ -101,13 +101,13 @@ criteria to the Architecture Agent.
 
 ### Controls and human involvement
 
--   The agent must not invent business rules when requirements are
-    unclear.
--   A product owner or authorised business representative resolves
-    material ambiguities.
--   The original ticket and all requirement changes remain traceable.
+- The agent must not invent business rules when requirements are
+  unclear.
+- A product owner or authorised business representative resolves
+  material ambiguities.
+- The original ticket and all requirement changes remain traceable.
 
-------------------------------------------------------------------------
+---
 
 ## 2. Solution Design & Architecture
 
@@ -121,25 +121,25 @@ before code changes begin.
 
 ### Inputs
 
--   Refined requirements and acceptance criteria from Stage 1.
--   Source code and repository structure.
--   Existing architecture diagrams and technical documentation.
--   `solution.md`, architecture decision records (ADRs) and coding
-    standards.
--   API specifications, data models and service dependencies.
+- Refined requirements and acceptance criteria from Stage 1.
+- Source code and repository structure.
+- Existing architecture diagrams and technical documentation.
+- `solution.md`, architecture decision records (ADRs) and coding
+  standards.
+- API specifications, data models and service dependencies.
 
 ### Agent responsibilities
 
--   Analyse the existing architecture and relevant codebase.
--   Review `solution.md` and technical documentation.
--   Identify impacted services, APIs, UI components, databases and
-    integrations.
--   Suggest architecture changes, design patterns and component reuse.
--   Identify security, scalability, reliability and performance
-    considerations.
--   Identify backward-compatibility and migration requirements.
--   Produce an implementation plan and identify files or components
-    likely to change.
+- Analyse the existing architecture and relevant codebase.
+- Review `solution.md` and technical documentation.
+- Identify impacted services, APIs, UI components, databases and
+  integrations.
+- Suggest architecture changes, design patterns and component reuse.
+- Identify security, scalability, reliability and performance
+  considerations.
+- Identify backward-compatibility and migration requirements.
+- Produce an implementation plan and identify files or components
+  likely to change.
 
 ### Workflow
 
@@ -156,12 +156,12 @@ before code changes begin.
 
 ### Outputs
 
--   Technical design proposal.
--   Impact analysis and affected components.
--   Implementation plan and task breakdown.
--   Security, performance and scalability considerations.
--   Required architecture documentation or ADR updates.
--   Human approval record where applicable.
+- Technical design proposal.
+- Impact analysis and affected components.
+- Implementation plan and task breakdown.
+- Security, performance and scalability considerations.
+- Required architecture documentation or ADR updates.
+- Human approval record where applicable.
 
 ### Handoff to next stage
 
@@ -170,14 +170,14 @@ are passed to the Coding Agent.
 
 ### Controls and human involvement
 
--   Significant architecture changes require approval from an authorised
-    technical lead or architect.
--   The agent must explain design trade-offs rather than silently
-    changing architectural standards.
--   Approved changes to `solution.md` and ADRs should be
-    version-controlled.
+- Significant architecture changes require approval from an authorised
+  technical lead or architect.
+- The agent must explain design trade-offs rather than silently
+  changing architectural standards.
+- Approved changes to `solution.md` and ADRs should be
+  version-controlled.
 
-------------------------------------------------------------------------
+---
 
 ## 3. Development & Implementation
 
@@ -190,23 +190,23 @@ conventions, engineering standards and security requirements.
 
 ### Inputs
 
--   Approved technical design and implementation plan from Stage 2.
--   Refined requirements and acceptance criteria.
--   Relevant source code, shared components and libraries.
--   Repository coding standards and contribution guidelines.
--   Existing test patterns and development scripts.
+- Approved technical design and implementation plan from Stage 2.
+- Refined requirements and acceptance criteria.
+- Relevant source code, shared components and libraries.
+- Repository coding standards and contribution guidelines.
+- Existing test patterns and development scripts.
 
 ### Agent responsibilities
 
--   Generate and modify application code.
--   Implement APIs, UI components, business logic and database changes.
--   Follow established coding standards and architectural patterns.
--   Reuse existing components, utilities and libraries where
-    appropriate.
--   Create or update unit tests alongside implementation.
--   Handle errors, validation, logging and edge cases.
--   Keep changes focused on the approved scope.
--   Document assumptions and implementation decisions.
+- Generate and modify application code.
+- Implement APIs, UI components, business logic and database changes.
+- Follow established coding standards and architectural patterns.
+- Reuse existing components, utilities and libraries where
+  appropriate.
+- Create or update unit tests alongside implementation.
+- Handle errors, validation, logging and edge cases.
+- Keep changes focused on the approved scope.
+- Document assumptions and implementation decisions.
 
 ### Workflow
 
@@ -221,11 +221,11 @@ conventions, engineering standards and security requirements.
 
 ### Outputs
 
--   Working code changes.
--   Unit tests.
--   Updated documentation or configuration where required.
--   Summary of files changed and implementation decisions.
--   Known limitations or outstanding issues.
+- Working code changes.
+- Unit tests.
+- Updated documentation or configuration where required.
+- Summary of files changed and implementation decisions.
+- Known limitations or outstanding issues.
 
 ### Handoff to next stage
 
@@ -234,14 +234,14 @@ the Testing Agent.
 
 ### Controls and human involvement
 
--   The Coding Agent operates only within its authorised repository and
-    workspace.
--   Secrets, production credentials and customer data must not be
-    exposed to the agent.
--   Changes outside the approved scope are flagged for review.
--   Code is not merged directly into protected branches.
+- The Coding Agent operates only within its authorised repository and
+  workspace.
+- Secrets, production credentials and customer data must not be
+  exposed to the agent.
+- Changes outside the approved scope are flagged for review.
+- Code is not merged directly into protected branches.
 
-------------------------------------------------------------------------
+---
 
 ## 4. Testing & Quality Assurance
 
@@ -254,22 +254,22 @@ does not introduce regressions or unacceptable quality risks.
 
 ### Inputs
 
--   Code changes and unit tests from Stage 3.
--   Refined requirements and acceptance criteria.
--   Approved technical design.
--   Existing automated test suites and test data.
--   Repository quality gates and test coverage expectations.
+- Code changes and unit tests from Stage 3.
+- Refined requirements and acceptance criteria.
+- Approved technical design.
+- Existing automated test suites and test data.
+- Repository quality gates and test coverage expectations.
 
 ### Agent responsibilities
 
--   Generate and execute relevant unit tests.
--   Execute integration and API tests.
--   Perform regression and end-to-end testing where applicable.
--   Validate expected and negative scenarios against acceptance
-    criteria.
--   Identify defects, flaky tests and missing test coverage.
--   Suggest fixes and provide reproducible failure details.
--   Produce a test and quality report.
+- Generate and execute relevant unit tests.
+- Execute integration and API tests.
+- Perform regression and end-to-end testing where applicable.
+- Validate expected and negative scenarios against acceptance
+  criteria.
+- Identify defects, flaky tests and missing test coverage.
+- Suggest fixes and provide reproducible failure details.
+- Produce a test and quality report.
 
 ### Workflow
 
@@ -287,12 +287,12 @@ does not introduce regressions or unacceptable quality risks.
 
 ### Outputs
 
--   Test execution report.
--   Pass/fail results and failure evidence.
--   Acceptance-criteria traceability.
--   Test coverage information.
--   Defect list and recommended fixes.
--   Quality assessment.
+- Test execution report.
+- Pass/fail results and failure evidence.
+- Acceptance-criteria traceability.
+- Test coverage information.
+- Defect list and recommended fixes.
+- Quality assessment.
 
 ### Handoff to next stage
 
@@ -302,14 +302,14 @@ workflow to the Coding Agent.
 
 ### Controls and human involvement
 
--   Build, test and coverage results must come from actual execution,
-    not model-generated claims.
--   Test data must be synthetic or appropriately protected.
--   Flaky tests and infrastructure failures must be identified
-    separately from product defects.
--   Required quality gates cannot be bypassed by an agent.
+- Build, test and coverage results must come from actual execution,
+  not model-generated claims.
+- Test data must be synthetic or appropriately protected.
+- Flaky tests and infrastructure failures must be identified
+  separately from product defects.
+- Required quality gates cannot be bypassed by an agent.
 
-------------------------------------------------------------------------
+---
 
 ## 5. Code Review & Security
 
@@ -322,24 +322,24 @@ operational risks before the change is submitted for merge.
 
 ### Inputs
 
--   Proposed code changes and diff.
--   Approved technical design and implementation plan.
--   Requirements and acceptance criteria.
--   Test results and quality report from Stage 4.
--   Security policies, coding standards and dependency policies.
+- Proposed code changes and diff.
+- Approved technical design and implementation plan.
+- Requirements and acceptance criteria.
+- Test results and quality report from Stage 4.
+- Security policies, coding standards and dependency policies.
 
 ### Agent responsibilities
 
--   Review code quality, readability and maintainability.
--   Identify security vulnerabilities and unsafe coding patterns.
--   Detect performance, reliability and scalability issues.
--   Check coding standards and architectural consistency.
--   Review dependencies for vulnerabilities, licence obligations and
-    unnecessary additions.
--   Check for secrets, sensitive information and unsafe configuration
-    changes.
--   Assess whether tests adequately cover the change.
--   Produce review comments and an approval recommendation.
+- Review code quality, readability and maintainability.
+- Identify security vulnerabilities and unsafe coding patterns.
+- Detect performance, reliability and scalability issues.
+- Check coding standards and architectural consistency.
+- Review dependencies for vulnerabilities, licence obligations and
+  unnecessary additions.
+- Check for secrets, sensitive information and unsafe configuration
+  changes.
+- Assess whether tests adequately cover the change.
+- Produce review comments and an approval recommendation.
 
 ### Workflow
 
@@ -355,11 +355,11 @@ operational risks before the change is submitted for merge.
 
 ### Outputs
 
--   Review comments.
--   Security and quality findings with severity.
--   Dependency and licence assessment.
--   Remediation recommendations.
--   Approval recommendation and evidence.
+- Review comments.
+- Security and quality findings with severity.
+- Dependency and licence assessment.
+- Remediation recommendations.
+- Approval recommendation and evidence.
 
 ### Handoff to next stage
 
@@ -368,15 +368,15 @@ Agent when review conditions are satisfied.
 
 ### Controls and human involvement
 
--   The agent's approval recommendation does not replace mandatory human
-    code-owner approval.
--   Critical security findings block progression until resolved or
-    formally risk-accepted.
--   Security scanners and policy checks provide deterministic evidence
-    where available.
--   Risk acceptance must be recorded by an authorised person.
+- The agent's approval recommendation does not replace mandatory human
+  code-owner approval.
+- Critical security findings block progression until resolved or
+  formally risk-accepted.
+- Security scanners and policy checks provide deterministic evidence
+  where available.
+- Risk acceptance must be recorded by an authorised person.
 
-------------------------------------------------------------------------
+---
 
 ## 6. Pull Request & Version Control
 
@@ -389,21 +389,21 @@ for human review and the organisation's normal merge process.
 
 ### Inputs
 
--   Reviewed code changes.
--   Requirements and acceptance criteria.
--   Test results and quality report.
--   Review comments and security findings.
--   Jira issue identifier and repository contribution rules.
+- Reviewed code changes.
+- Requirements and acceptance criteria.
+- Test results and quality report.
+- Review comments and security findings.
+- Jira issue identifier and repository contribution rules.
 
 ### Agent responsibilities
 
--   Create or verify the feature branch.
--   Prepare meaningful commits and commit messages.
--   Generate a clear PR title and description.
--   Link the Jira ticket and relevant requirements.
--   Summarise implementation decisions, affected components and risks.
--   Include test results, validation evidence and known limitations.
--   Request appropriate reviewers and track review status.
+- Create or verify the feature branch.
+- Prepare meaningful commits and commit messages.
+- Generate a clear PR title and description.
+- Link the Jira ticket and relevant requirements.
+- Summarise implementation decisions, affected components and risks.
+- Include test results, validation evidence and known limitations.
+- Request appropriate reviewers and track review status.
 
 ### Workflow
 
@@ -421,11 +421,11 @@ for human review and the organisation's normal merge process.
 
 ### Outputs
 
--   Feature branch and commits.
--   Pull request with Jira and acceptance-criteria links.
--   Test and security evidence.
--   Reviewer requests and PR status.
--   PR ready for human review and merge.
+- Feature branch and commits.
+- Pull request with Jira and acceptance-criteria links.
+- Test and security evidence.
+- Reviewer requests and PR status.
+- PR ready for human review and merge.
 
 ### Handoff to next stage
 
@@ -435,14 +435,14 @@ CI/CD workflow.
 
 ### Controls and human involvement
 
--   The agent must not bypass branch protection, required checks or
-    code-owner review.
--   PR creation and PR merging are separate permissions.
--   Merge authority remains with the designated human or approved
-    repository policy.
--   The agent must not mark its own work as human-approved.
+- The agent must not bypass branch protection, required checks or
+  code-owner review.
+- PR creation and PR merging are separate permissions.
+- Merge authority remains with the designated human or approved
+  repository policy.
+- The agent must not mark its own work as human-approved.
 
-------------------------------------------------------------------------
+---
 
 ## 7. CI/CD & Deployment
 
@@ -456,25 +456,25 @@ change-management policies.
 
 ### Inputs
 
--   Approved pull request and merged change, where required by the
-    release process.
--   CI/CD pipeline configuration.
--   Build and test requirements.
--   Container and deployment configuration.
--   Environment-specific release policies and approval records.
--   Health checks, rollback procedures and operational runbooks.
+- Approved pull request and merged change, where required by the
+  release process.
+- CI/CD pipeline configuration.
+- Build and test requirements.
+- Container and deployment configuration.
+- Environment-specific release policies and approval records.
+- Health checks, rollback procedures and operational runbooks.
 
 ### Agent responsibilities
 
--   Trigger or monitor CI/CD pipelines.
--   Build and validate application artefacts and Docker images.
--   Publish artefacts to approved registries.
--   Deploy to development, test or staging environments.
--   Coordinate production deployment only when authorised.
--   Validate deployment health and key service indicators.
--   Analyse pipeline or deployment failures.
--   Recommend or initiate rollback only within explicitly granted
-    permissions.
+- Trigger or monitor CI/CD pipelines.
+- Build and validate application artefacts and Docker images.
+- Publish artefacts to approved registries.
+- Deploy to development, test or staging environments.
+- Coordinate production deployment only when authorised.
+- Validate deployment health and key service indicators.
+- Analyse pipeline or deployment failures.
+- Recommend or initiate rollback only within explicitly granted
+  permissions.
 
 ### Workflow
 
@@ -492,12 +492,12 @@ change-management policies.
 
 ### Outputs
 
--   Build and pipeline execution results.
--   Versioned deployment artefacts.
--   Deployment status and environment details.
--   Health-check and smoke-test evidence.
--   Rollback recommendation or execution record.
--   Release audit trail.
+- Build and pipeline execution results.
+- Versioned deployment artefacts.
+- Deployment status and environment details.
+- Health-check and smoke-test evidence.
+- Rollback recommendation or execution record.
+- Release audit trail.
 
 ### Handoff to next stage
 
@@ -506,15 +506,15 @@ to the Observability Agent for production monitoring.
 
 ### Controls and human involvement
 
--   Deployment permissions must be environment-specific and
-    least-privilege.
--   Production deployment must follow change-management and approval
-    policies.
--   The agent must not bypass release freezes, segregation of duties or
-    required checks.
--   Rollback actions must be controlled, auditable and safe to execute.
+- Deployment permissions must be environment-specific and
+  least-privilege.
+- Production deployment must follow change-management and approval
+  policies.
+- The agent must not bypass release freezes, segregation of duties or
+  required checks.
+- Rollback actions must be controlled, auditable and safe to execute.
 
-------------------------------------------------------------------------
+---
 
 ## 8. Production Monitoring & Feedback
 
@@ -527,23 +527,23 @@ production learnings back into the engineering lifecycle.
 
 ### Inputs
 
--   Deployment version and release metadata from Stage 7.
--   Application logs, metrics and distributed traces.
--   Service-level indicators and objectives.
--   Alerts, incidents and operational runbooks.
--   Historical production behaviour and known failure patterns.
+- Deployment version and release metadata from Stage 7.
+- Application logs, metrics and distributed traces.
+- Service-level indicators and objectives.
+- Alerts, incidents and operational runbooks.
+- Historical production behaviour and known failure patterns.
 
 ### Agent responsibilities
 
--   Monitor logs, metrics and distributed traces.
--   Identify anomalies, error spikes and performance degradation.
--   Correlate production symptoms with recent deployments and changes.
--   Analyse production errors and identify likely causes.
--   Suggest fixes and create incident tickets when appropriate.
--   Recommend rollback or mitigation actions based on evidence.
--   Identify recurring issues and opportunities to improve requirements,
-    tests or architecture.
--   Feed approved learnings into future development workflows.
+- Monitor logs, metrics and distributed traces.
+- Identify anomalies, error spikes and performance degradation.
+- Correlate production symptoms with recent deployments and changes.
+- Analyse production errors and identify likely causes.
+- Suggest fixes and create incident tickets when appropriate.
+- Recommend rollback or mitigation actions based on evidence.
+- Identify recurring issues and opportunities to improve requirements,
+  tests or architecture.
+- Feed approved learnings into future development workflows.
 
 ### Workflow
 
@@ -559,11 +559,11 @@ production learnings back into the engineering lifecycle.
 
 ### Outputs
 
--   Monitoring and service-health insights.
--   Anomaly and incident summaries.
--   Root-cause hypotheses with supporting telemetry.
--   Incident tickets and recommended actions.
--   Follow-up requirements and continuous-improvement suggestions.
+- Monitoring and service-health insights.
+- Anomaly and incident summaries.
+- Root-cause hypotheses with supporting telemetry.
+- Incident tickets and recommended actions.
+- Follow-up requirements and continuous-improvement suggestions.
 
 ### Handoff and feedback loop
 
@@ -574,15 +574,15 @@ and testing.
 
 ### Controls and human involvement
 
--   The agent should use read-only monitoring access by default.
--   Customer and claims information must be protected and redacted where
-    appropriate.
--   Incident severity, customer impact and remediation actions must
-    follow operational policies.
--   Rollback, customer-impacting changes and incident closure require
-    the appropriate human or automated policy authorisation.
+- The agent should use read-only monitoring access by default.
+- Customer and claims information must be protected and redacted where
+  appropriate.
+- Incident severity, customer impact and remediation actions must
+  follow operational policies.
+- Rollback, customer-impacting changes and incident closure require
+  the appropriate human or automated policy authorisation.
 
-------------------------------------------------------------------------
+---
 
 ## Cross-cutting platform capabilities
 
@@ -591,48 +591,51 @@ agent.
 
 ### Workflow orchestration
 
--   Maintain durable workflow state and stage transitions.
--   Manage dependencies, retries, timeouts, cancellation and recovery.
--   Route tasks and feedback to the appropriate agent.
--   Pause and resume at human approval gates.
+- Maintain durable workflow state and stage transitions.
+- Manage dependencies, retries, timeouts, cancellation and recovery.
+- Route tasks and feedback to the appropriate agent.
+- Pause and resume at human approval gates.
 
 ### Tool integration
 
--   Provide controlled access to GitHub, Jira, repositories,
-    documentation, CI/CD, security scanners, cloud platforms and
-    observability systems.
--   Use MCP or approved APIs as the tool integration layer.
--   Enforce tool-level authentication, authorisation and audit.
+- Provide controlled access to GitHub, Jira, repositories,
+  documentation, CI/CD, security scanners, cloud platforms and
+  observability systems.
+- Use MCP or approved APIs as the tool integration layer.
+- Enforce tool-level authentication, authorisation and audit.
 
 ### Security and governance
 
--   Apply enterprise identity, RBAC and least-privilege access.
--   Protect source code, secrets, personal information and claims data.
--   Isolate code execution and test environments.
--   Defend against prompt injection from tickets, documents and
-    repository content.
--   Record agent actions, tool calls, decisions and human approvals.
+- Apply enterprise identity, RBAC and least-privilege access.
+- Protect source code, secrets, personal information and claims data.
+- Isolate code execution and test environments.
+- Defend against prompt injection from tickets, documents and
+  repository content.
+- Record agent actions, tool calls, decisions and human approvals.
 
 ### Observability and evaluation
 
--   Use OpenTelemetry for end-to-end traces across workflows, agents and
-    tools.
--   Maintain golden datasets and evaluations for representative
-    engineering tasks.
--   Track model usage, tokens, latency and cost.
--   Track lead time for change, deployment frequency, change failure
-    rate, escaped defects and incidents.
--   Evaluate changes to models, prompts, skills and agent logic before
-    broad rollout.
+- Use OpenTelemetry for end-to-end traces across workflows, agents and
+  tools.
+- Maintain golden datasets and evaluations for representative
+  engineering tasks.
+- Track model usage, tokens, latency and cost.
+- Track lead time for change, deployment frequency, change failure
+  rate, escaped defects and incidents.
+- Evaluate changes to models, prompts, skills and agent logic before
+  broad rollout.
 
 ## Summary: responsibilities and stage outputs
 
-  --------------------------------------------------------------------------------
+---
+
                      \# Stage            Agent            Primary output
-  --------------------- ---------------- ---------------- ------------------------
+
+---
+
                       1 Requirements     Requirements     Refined requirements and
                         Analysis &       Agent            acceptance criteria
-                        Discovery                         
+                        Discovery
 
                       2 Solution Design  Architecture     Approved technical
                         & Architecture   Agent            design and
@@ -643,7 +646,7 @@ agent.
 
                       4 Testing &        Testing Agent    Test results and quality
                         Quality                           report
-                        Assurance                         
+                        Assurance
 
                       5 Code Review &    Review /         Review comments and
                         Security         Security Agent   approval recommendation
@@ -658,7 +661,8 @@ agent.
                       8 Production       Observability    Monitoring insights and
                         Monitoring &     Agent            continuous-improvement
                         Feedback                          feedback
-  --------------------------------------------------------------------------------
+
+---
 
 **Design principle:** The orchestrator coordinates the lifecycle,
 specialist agents perform domain-specific reasoning and tasks, reusable

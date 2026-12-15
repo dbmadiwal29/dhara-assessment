@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Design notes and implementation evidence for the motor insurance new-customer discount."
+    />
+    <title>Motor Insurance Discount | Design Notes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #172b4d;
+        background: #f3f6fa;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      header {
+        padding: 3rem max(1.25rem, calc((100% - 960px) / 2));
+        color: #fff;
+        background: #123b63;
+      }
+
+      header p {
+        margin: 0;
+        color: #d3e4f5;
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        line-height: 1.2;
+      }
+
+      main {
+        display: grid;
+        gap: 1.25rem;
+        width: min(960px, calc(100% - 2.5rem));
+        margin: 2rem auto;
+      }
+
+      section {
+        padding: clamp(1.25rem, 4vw, 2rem);
+        border: 1px solid #dce4ee;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgb(23 43 77 / 5%);
+      }
+
+      h2 {
+        margin: 0 0 1rem;
+        font-size: 1.35rem;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #e3eaf2;
+        border-radius: 8px;
+      }
+
+      figcaption {
+        margin-top: 0.65rem;
+        color: #52657d;
+        font-size: 0.9rem;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1.3rem;
+      }
+
+      li + li {
+        margin-top: 0.55rem;
+      }
+
+      a {
+        color: #075c9e;
+        text-underline-offset: 0.15em;
+      }
+
+      code {
+        padding: 0.1rem 0.3rem;
+        border-radius: 4px;
+        background: #edf2f7;
+        font-size: 0.92em;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Motor Insurance Application</h1>
+      <p>
+        High-level design, code structure, implementation evidence, and
+        decisions.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="design-heading">
+        <h2 id="design-heading">High level design</h2>
+        <figure>
+          <img
+            src="diagrams/AI-Driven%20SDLC%20Flowchart.png"
+            alt="AI-driven software development lifecycle flowchart, from requirements and solution design through development, testing, review, deployment, and monitoring."
+          />
+        </figure>
+      </section>
+
+      <section aria-labelledby="task-to-pr-heading">
+        <h2 id="task-to-pr-heading">Task-to-PR Skills Workflow</h2>
+        <figure>
+          <svg
+            viewBox="0 0 1000 1320"
+            role="img"
+            aria-labelledby="task-to-pr-svg-title task-to-pr-svg-description"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title id="task-to-pr-svg-title">Task-to-PR agent workflow</title>
+            <desc id="task-to-pr-svg-description">
+              Scope and inspect, review the solution, confirm approval,
+              implement, validate, independently review, create or locate a pull
+              request, and report. Conflicts, failed checks, or review findings
+              follow explicit pause, blocker, or revalidation paths. The
+              workflow never merges a pull request.
+            </desc>
+            <defs>
+              <marker
+                id="workflow-arrow"
+                markerWidth="10"
+                markerHeight="10"
+                refX="8"
+                refY="5"
+                orient="auto"
+                markerUnits="strokeWidth"
+              >
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#54718f" />
+              </marker>
+            </defs>
+
+            <g
+              fill="none"
+              stroke="#54718f"
+              stroke-width="3"
+              marker-end="url(#workflow-arrow)"
+            >
+              <path d="M 500 78 V 105" />
+              <path d="M 500 185 V 220" />
+              <path d="M 500 300 V 335" />
+              <path d="M 500 435 V 480" />
+              <path d="M 500 560 V 590" />
+              <path d="M 500 670 V 690" />
+              <path d="M 500 790 V 835" />
+              <path d="M 500 915 V 945" />
+              <path d="M 500 1045 V 1085" />
+              <path d="M 500 1165 V 1200" />
+              <path d="M 320 385 H 280" />
+              <path d="M 320 740 H 280" />
+              <path d="M 680 995 H 715" />
+              <path d="M 855 1065 V 1130 H 780 V 630 H 740" />
+            </g>
+
+            <g
+              font-family="Segoe UI, Arial, sans-serif"
+              text-anchor="middle"
+              fill="#172b4d"
+            >
+              <rect
+                x="360"
+                y="20"
+                width="280"
+                height="58"
+                rx="29"
+                fill="#123b63"
+              />
+              <text
+                x="500"
+                y="57"
+                fill="#ffffff"
+                font-size="21"
+                font-weight="700"
+              >
+                Start: approved request
+              </text>
+
+              <rect
+                x="260"
+                y="105"
+                width="480"
+                height="80"
+                rx="12"
+                fill="#f3f8fd"
+                stroke="#b9c9dc"
+                stroke-width="2"
+              />
+              <text x="500" y="137" font-size="20" font-weight="700">
+                1. Scope and inspect
+              </text>
+              <text x="500" y="164" font-size="16">
+                Confirm request, acceptance criteria, repository, and worktree
+              </text>
+
+              <rect
+                x="260"
+                y="220"
+                width="480"
+                height="80"
+                rx="12"
+                fill="#f3f8fd"
+                stroke="#b9c9dc"
+                stroke-width="2"
+              />
+              <text x="500" y="252" font-size="20" font-weight="700">
+                2. solution-review skill
+              </text>
+              <text x="500" y="279" font-size="16">
+                Compare request with solution, implementation, and configuration
+              </text>
+
+              <polygon
+                points="500,335 680,385 500,435 320,385"
+                fill="#fff8e8"
+                stroke="#d6a53c"
+                stroke-width="2"
+              />
+              <text x="500" y="380" font-size="18" font-weight="700">
+                Scope approved and
+              </text>
+              <text x="500" y="403" font-size="18" font-weight="700">
+                no critical conflict?
+              </text>
+
+              <rect
+                x="260"
+                y="480"
+                width="480"
+                height="80"
+                rx="12"
+                fill="#f3f8fd"
+                stroke="#b9c9dc"
+                stroke-width="2"
+              />
+              <text x="500" y="512" font-size="20" font-weight="700">
+                3. code-implementation skill
+              </text>
+              <text x="500" y="539" font-size="16">
+                Implement approved changes and focused tests
+              </text>
+
+              <rect
+                x="260"
+                y="590"
+                width="480"
+                height="80"
+                rx="12"
+                fill="#f3f8fd"
+                stroke="#b9c9dc"
+                stroke-width="2"
+              />
+              <text x="500" y="622" font-size="20" font-weight="700">
+                4. test-validation skill
+              </text>
+              <text x="500" y="649" font-size="16">
+                Run the applicable configured quality checks
+              </text>
+
+              <polygon
+                points="500,690 680,740 500,790 320,740"
+                fill="#fff8e8"
+                stroke="#d6a53c"
+                stroke-width="2"
+              />
+              <text x="500" y="735" font-size="18" font-weight="700">
+                All applicable checks
+              </text>
+              <text x="500" y="758" font-size="18" font-weight="700">
+                pass?
+              </text>
+
+              <rect
+                x="260"
+                y="835"
+                width="480"
+                height="80"
+                rx="12"
+                fill="#f3f8fd"
+                stroke="#b9c9dc"
+                stroke-width="2"
+              />
+              <text x="500" y="867" font-size="20" font-weight="700">
+                5. Independent code-review agent
+              </text>
+              <text x="500" y="894" font-size="16">
+                Review intended diff for correctness, security, and
+                maintainability
+              </text>
+
+              <polygon
+                points="500,945 680,995 500,1045 320,995"
+                fill="#fff8e8"
+                stroke="#d6a53c"
+                stroke-width="2"
+              />
+              <text x="500" y="990" font-size="18" font-weight="700">
+                Review acceptable?
+              </text>
+
+              <rect
+                x="260"
+                y="1085"
+                width="480"
+                height="80"
+                rx="12"
+                fill="#f3f8fd"
+                stroke="#b9c9dc"
+                stroke-width="2"
+              />
+              <text x="500" y="1117" font-size="20" font-weight="700">
+                6. github-pr skill
+              </text>
+              <text x="500" y="1144" font-size="16">
+                Safely stage, commit, push, and create or locate the PR
+              </text>
+
+              <rect
+                x="360"
+                y="1200"
+                width="280"
+                height="80"
+                rx="12"
+                fill="#123b63"
+              />
+              <text
+                x="500"
+                y="1233"
+                fill="#ffffff"
+                font-size="20"
+                font-weight="700"
+              >
+                7. Report status
+              </text>
+              <text x="500" y="1260" fill="#d3e4f5" font-size="16">
+                Never merge the PR
+              </text>
+
+              <rect
+                x="20"
+                y="345"
+                width="260"
+                height="80"
+                rx="12"
+                fill="#fff1f0"
+                stroke="#d88984"
+                stroke-width="2"
+              />
+              <text x="150" y="377" font-size="17" font-weight="700">
+                No: pause
+              </text>
+              <text x="150" y="402" font-size="15">
+                Ask for direction on conflict or scope
+              </text>
+
+              <rect
+                x="20"
+                y="700"
+                width="260"
+                height="80"
+                rx="12"
+                fill="#fff1f0"
+                stroke="#d88984"
+                stroke-width="2"
+              />
+              <text x="150" y="732" font-size="17" font-weight="700">
+                No: stop before PR
+              </text>
+              <text x="150" y="757" font-size="15">
+                Report the blocked quality gate
+              </text>
+
+              <rect
+                x="715"
+                y="925"
+                width="270"
+                height="140"
+                rx="12"
+                fill="#f4f8f1"
+                stroke="#98b78c"
+                stroke-width="2"
+              />
+              <text x="850" y="955" font-size="17" font-weight="700">
+                Findings: fix within scope
+              </text>
+              <text x="850" y="982" font-size="15">
+                Rerun validation, then request
+              </text>
+              <text x="850" y="1006" font-size="15">
+                a follow-up independent review
+              </text>
+
+              <text x="500" y="458" font-size="15" fill="#52657d">Yes</text>
+              <text x="500" y="812" font-size="15" fill="#52657d">Yes</text>
+              <text x="500" y="1073" font-size="15" fill="#52657d">
+                Yes: no blocking findings
+              </text>
+              <text x="290" y="372" font-size="14" fill="#52657d">No</text>
+              <text x="290" y="727" font-size="14" fill="#52657d">No</text>
+              <text x="700" y="982" font-size="14" fill="#52657d">No</text>
+              <text x="800" y="1119" font-size="14" fill="#52657d">
+                Revalidate
+              </text>
+            </g>
+          </svg>
+          <figcaption>
+            Task-to-PR sequence: review and approval gates precede
+            implementation; validation and independent review must pass before
+            PR creation.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="structure-heading">
+        <h2 id="structure-heading">Code structure and Implementation</h2>
+        <ul>
+          <li>
+            <strong>Agents:</strong>
+            <ul>
+              <li>
+                <code>task-to-pr</code> — coordinates the approved
+                implementation-through-Pull-Request workflow, follows the
+                task-to-pr lifecycle, enforces approval and quality gates, and
+                reports the status of every stage.
+              </li>
+              <li>
+                <code>code-review</code> — independently reviews the proposed or
+                completed diff for correctness, security, and maintainability,
+                without modifying files or implementing fixes.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Task-to-PR skill order:</strong>
+            <ol>
+              <li>
+                <code>task-to-pr</code> skill — provides the lifecycle: inspect
+                scope, review the solution, implement, validate, independently
+                review, create or locate the Pull Request, and report status.
+              </li>
+              <li>
+                <code>solution-review</code> — compares the proposal with
+                <code>solution.md</code>, active implementation, architecture,
+                and configuration, then pauses for decisions on material
+                conflicts.
+              </li>
+              <li>
+                <code>code-implementation</code> — makes only approved scoped
+                changes and focused tests while preserving repository patterns
+                and unrelated worktree changes.
+              </li>
+              <li>
+                <code>test-validation</code> — runs applicable configured
+                builds, tests, type, lint, coverage, and security checks and
+                reports blockers and limitations.
+              </li>
+              <li>
+                <code>code-review</code> agent — independently examines the
+                validated intended diff and returns evidence-based findings
+                without editing or fixing code.
+              </li>
+              <li>
+                <code>github-pr</code> — verifies identity and repository
+                safely, creates a scoped feature branch and commit, pushes,
+                locates or creates the PR, and reports it without merging.
+              </li>
+            </ol>
+          </li>
+          <li>
+            <a href="solution.md"><code>solution.md</code></a>
+          </li>
+          <li>
+            <a href="../src/app.ts"><code>server/src/app.ts</code></a>
+            exposes <code>POST /api/motor-insurance/quote</code>, delegates
+            premium calculation, and returns the amount in AUD.
+          </li>
+          <li>
+            <a href="../src/interfaces/motorInsurance.ts"
+              ><code>server/src/interfaces/motorInsurance.ts</code></a
+            >
+            interface defines the quote request.
+          </li>
+          <li>
+            <a href="../src/services/motorInsuranceService.ts"
+              ><code>server/src/services/motorInsuranceService.ts</code></a
+            >
+            validates quote inputs and applies the rating factors and
+            new-customer discount.
+          </li>
+          <li>
+            <a href="../tests/motorInsuranceService.test.ts"
+              ><code>server/tests/motorInsuranceService.test.ts</code></a
+            >
+            covers the premium calculation, discount behavior, and invalid
+            inputs.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">Evidence</h2>
+        <ul>
+          <li>
+            Run an agent or a skill and verify the result with expected
+            behavior.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="decisions-heading">
+        <h2 id="decisions-heading">Decision Log</h2>
+        <ul>
+          <li>
+            The trigger point can be set to any event or workflow. The agents in
+            this repository can be triggered by an engineer or another technical
+            team member.
+          </li>
+          <li>
+            Any compatible coding tool can be used. This demo service does not
+            require highly complex reasoning or logic, so Copilot was used to
+            justify the outcome. For more critical reasoning tasks, tools such
+            as Claude Code can also be used.
+          </li>
+          <li>
+            The implementation re-used the existing Node.js and TypeScript
+            repository, with agentic AI capabilities added on top of it.
+          </li>
+          <li>
+            This workflow covers SDLC stages 2 to 6. Other stages of the SDLC
+            can also be enhanced by adding agentic capabilities.
+          </li>
+          <li>
+            This workflow can be extended to include additional skills, such as
+            a code formatter, a code scanner, or a security scanner. The
+            workflow is designed to be modular and can accommodate new skills as
+            needed.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

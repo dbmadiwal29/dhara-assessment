@@ -1,189 +1,127 @@
-# Owners and Books Application – Implementation Summary
+# Portland Insurance
 
-## 1. Application overview
+Portland Insurance is a fictional Australian general insurer offering home, motor, and commercial insurance. This repository is a small technical demo for Portland: it currently implements a motor insurance premium quote API. It does not currently calculate home or commercial insurance quotes, and the frontend intentionally renders a blank page.
 
-The application consists of two separate projects:
+The quote formula is illustrative only. It is not an official Portland product, underwriting rule, or insurance price.
 
-- **Frontend:** React, TypeScript and Vite.
-- **Backend:** Node.js, Express and TypeScript.
-- **API integration:** Express communicates with the existing Books API and provides data to the React frontend through `/api/books`.
-- **Data processing:** Books are grouped by owner age:
-  - Adults: 18 years and above.
-  - Children: Below 18 years.
-- **Sorting:** Books are sorted alphabetically within each group.
-- **Filtering:** Users can view all books or Hardcover books only.
-- **Error handling:** Handles API failures, invalid responses, timeouts and retry attempts.
-- **Security:** Uses Helmet security headers and rate limiting.
-- **Validation:** Validates API response data at runtime before processing it.
+## Current functionality
 
-## 2. Project structure
+- `POST /api/motor-insurance/quote` validates quote details and returns an illustrative annual premium in AUD.
+- `GET /health` reports whether the Express server is running.
+- Express uses Helmet security headers, a 16 KB JSON request limit, and rate limiting on `/api`.
+- In production, Express can serve the built frontend from the same origin.
+
+## Technology
+
+- **Frontend:** React, TypeScript, and Vite.
+- **Backend:** Node.js, Express, and TypeScript.
+- **Validation:** Quote input is validated in the backend before calculation.
+
+## Project structure
 
 ```text
 dhara-assessment/
-├── client/                 # React + TypeScript + Vite
+├── client/                         # React + TypeScript + Vite frontend
+│   └── src/
+│       ├── App.tsx                 # Currently renders a blank page
+│       ├── api.ts                  # Browser API client
+│       ├── interfaces.ts           # Frontend data types
+│       └── main.tsx                # Frontend entry point
+├── server/                         # Express API
 │   ├── src/
-│   │   ├── api.ts          # Calls local /api/books
-│   │   ├── App.tsx
-│   │   ├── groupBooks.ts
-│   │   ├── main.tsx
-│   │   ├── styles.css
-│   │   └── interfaces.ts
-│   ├── index.html
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── vite.config.ts
-├── server/                 # Express proxy
-│   ├── src/
+│   │   ├── app.ts                  # Routes and middleware
+│   │   ├── index.ts                # Server startup
 │   │   ├── interfaces/
-│   │       ├── app.ts
-│   │       ├── owner.ts
-│   │   ├── services/
-│   │       ├── bookService.ts
-│   │   ├── app.ts
-│   │   └── index.ts
+│   │   └── services/
+│   │       └── motorInsuranceService.ts
 │   └── .env.example
-├── package.json
-└── README.md
+└── package.json                    # Root development/build scripts
 ```
 
-## 3. Running in development
+## Motor quote API
 
-The frontend and backend run independently during development.
+Send a JSON request to `POST /api/motor-insurance/quote`:
 
-### Step 1 – Install dependencies
+```json
+{
+  "vehicleModel": "Toyota Corolla",
+  "vehicleYear": 2022,
+  "driverAge": 32,
+  "coverageType": "comprehensive",
+  "isNewCustomer": true
+}
+```
 
-From the project root:
+`vehicleModel` must be a non-empty string. `vehicleYear` must be an integer from 1900 through the current year, `driverAge` must be an integer from 16 through 100, and `coverageType` must be either `comprehensive` or `third-party`.
 
-```bash
+Successful responses have this shape:
+
+```json
+{
+  "amount": 1234.56,
+  "currency": "AUD"
+}
+```
+
+The amount is calculated from a base premium of AUD 500 multiplied by these factors:
+
+- **Vehicle model:** `1.5` if the model contains `sport` or `performance` (case-insensitive); otherwise `1.2` if it contains `suv` as a whole word; otherwise `1.0`.
+- **Vehicle age:** `1 + min(current year - vehicle year, 15) × 0.02`, capping the age adjustment at 30%.
+- **Driver age:** `1.25` for drivers under 25; `1.15` for drivers aged 70 or older; otherwise `1.0`.
+- **Coverage:** `1.5` for comprehensive; `1.0` for third-party.
+
+The final premium is rounded to two decimal places. The current service does not apply a customer-status discount. Invalid requests return HTTP 400 with a `code` and `message`.
+
+## Development
+
+Use Node.js 20 or later. Install dependencies from the repository root and in each package:
+
+```powershell
 npm install
 npm install --prefix server
 npm install --prefix client
 ```
 
-### Step 2 – Configure environment variables
+Copy the example server configuration:
 
-In `server/.env`:
-
-```env
-NODE_ENV=development
-BOOKS_API_URL=your_existing_books_api_url
-UPSTREAM_TIMEOUT_MS=10000
+```powershell
+cp server\.env.example server\.env
 ```
 
-### Step 3 – Start the backend
+Start the backend and frontend in separate terminals:
 
-```bash
+```powershell
 npm run dev:server
-```
-
-### Step 4 – Start the frontend
-
-Open another terminal at the project root:
-
-```bash
 npm run dev:client
 ```
 
-Access the frontend using the Vite development URL, usually:
+The Vite development server runs at `http://localhost:5173` and proxies `/api` and `/health` to Express at `http://localhost:3001`. The frontend currently renders blank; use the API endpoint directly to request a quote.
 
-`http://localhost:5173`
+## Build and production
 
-Vite proxies API requests to Express.
+Build both packages from the repository root:
 
-## 4. Running in production
-
-In production, Express serves both the frontend and backend. Vite does not need to run separately.
-
-### Step 1 – Configure environment variables
-
-In `server/.env`:
-
-```env
-NODE_ENV=production
-BOOKS_API_URL=your_existing_books_api_url
-UPSTREAM_TIMEOUT_MS=10000
-```
-
-### Step 2 – Build both applications
-
-From the project root:
-
-```bash
+```powershell
 npm run build
 ```
 
-This executes:
+This runs the server and client builds. To serve the built frontend from Express, set `NODE_ENV=production` in `server/.env`, then start the server:
 
-- `npm run build:server` – compiles the Express backend.
-- `npm run build:client` – builds the React frontend into `client/dist`.
-
-### Step 3 – Start the application
-
-```bash
+```powershell
 npm start
 ```
 
-Express starts and serves the compiled React frontend automatically.
+The server listens on port `3001` by default. Override it with `PORT` in `server/.env`.
 
-Access the application using the Express server URL, for example:
+## Useful commands
 
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:3000/api/books`
-- Health check: `http://localhost:3000/health`
-
-The actual port depends on the server configuration.
-
-## 5. Root `package.json` scripts
-
-The root `package.json` contains the following commands:
-
-```json
-{
-  "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "dev:server": "npm run dev --prefix server",
-    "dev:client": "npm run dev --prefix client",
-    "build:server": "npm run build --prefix server",
-    "build:client": "npm run build --prefix client",
-    "build": "npm run build:server && npm run build:client",
-    "start:server": "npm start --prefix server",
-    "start:client": "npm start --prefix client",
-    "start": "npm run start --prefix server"
-  }
-}
-```
-
-## 6. Quick reference
-
-| Task                         | Command                |
-| ---------------------------- | ---------------------- |
-| Start backend development    | `npm run dev:server`   |
-| Start frontend development   | `npm run dev:client`   |
-| Build backend                | `npm run build:server` |
-| Build frontend               | `npm run build:client` |
-| Build entire application     | `npm run build`        |
-| Start server                 | `npm start:server`     |
-| Start client                 | `npm start:client`     |
-| Start production application | `npm start`            |
-
-## 7. Important configuration notes
-
-- Ensure `dotenv` is installed in the server project and loaded in `server/src/index.ts` before accessing environment variables:
-
-  ```ts
-  import "dotenv/config";
-  ```
-
-- Keep `.env` out of Git. Add a `server/.env.example` file with placeholder values so other developers know which variables are required.
-- Ensure the Express production configuration serves the frontend build from `client/dist`.
-- Ensure the server's TypeScript build outputs to `server/dist`, separately from the frontend build.
-
-## 8. Production workflow at a glance
-
-1. Run `npm run build` from the project root.
-2. The server is compiled into `server/dist`.
-3. The frontend is built into `client/dist`.
-4. Run `npm start`.
-5. Express serves the API and the compiled React frontend from the same server.
-
-**In short:** Development requires two terminals to run the frontend and backend separately. Production requires one build command followed by one start command, with Express serving the entire application.
+| Task                          | Command                         |
+| ----------------------------- | ------------------------------- |
+| Start backend in development  | `npm run dev:server`            |
+| Start frontend in development | `npm run dev:client`            |
+| Build backend                 | `npm run build:server`          |
+| Build frontend                | `npm run build:client`          |
+| Build both packages           | `npm run build`                 |
+| Run server tests              | `npm test --prefix server`      |
+| Audit server dependencies     | `npm run audit --prefix server` |
+| Start production server       | `npm start`                     |

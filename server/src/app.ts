@@ -47,8 +47,8 @@ export function createApp({
     "/api/motor-insurance/quote",
     async (_req: Request, res: Response, next: NextFunction) => {
       try {
-        const amount = calculateMotorInsurancePremium(_req.body);
-        return res.status(200).json({ amount, currency: "AUD" });
+        const result = calculateMotorInsurancePremium(_req.body);
+        return res.status(200).json(result);
       } catch (error: unknown) {
         return next(error);
       }
